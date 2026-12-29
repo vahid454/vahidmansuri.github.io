@@ -1,0 +1,85 @@
+.portrait-intro {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.portrait-intro .portrait {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--blue);
+  padding: 3px;
+  background: var(--paper);
+  transition: transform .35s ease;
+}
+
+.portrait-intro .portrait:hover {
+  transform: rotate(-5deg) scale(1.06);
+}
+
+.portrait-intro .label i {
+  display: none;
+}
+
+@media (max-width: 650px) {
+  .portrait-intro .portrait {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-intro .portrait {
+    transition: none;
+    transform: none;
+  }
+}
+
+.about-profile {
+  display: grid;
+  grid-template-columns: minmax(160px, 280px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(26px, 6vw, 95px);
+  padding: 40px 0 60px;
+  border-top: 1px solid var(--border);
+}
+
+.about-photo {
+  padding: 9px;
+  border: 1px solid var(--border);
+  background: #fafbf5;
+  transform: rotate(-2deg);
+}
+
+.about-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.about-profile h2 {
+  margin: 12px 0;
+}
+
+.about-profile p:not(.label) {
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.about-profile a {
+  font-weight: 600;
+}
+
+@media (max-width: 650px) {
+  .about-profile {
+    grid-template-columns: 1fr;
+    padding: 30px 0 38px;
+  }
+
+  .about-photo {
+    max-width: 220px;
+  }
+}
